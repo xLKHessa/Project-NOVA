@@ -1,0 +1,12 @@
+import fs from "node:fs";
+import { compress, decompress } from "../src/lib/nova/archive";
+import { bytesEqual } from "../src/lib/nova/util";
+const f = process.argv[2]; const lvl = (process.argv[3] || "max") as "max"|"balanced"|"fast";
+const data = new Uint8Array(fs.readFileSync(f)).subarray(0, Number(process.argv[4] || 4e6));
+const t = Date.now();
+const { archive, report } = compress(data, { level: lvl, name: "big", verify: false });
+const tc = Date.now() - t;
+const t2 = Date.now();
+const back = decompress(archive).data;
+console.log(f, data.length, "->", archive.length, (report.reduction*100).toFixed(1)+"%", report.chosen, "enc", tc, "ms dec", Date.now()-t2, "ms ok", bytesEqual(back, data), "rssMB", (process.memoryUsage().rss/1048576)|0);
+for (const c of report.candidates) console.log("  ", c.label, c.size, Math.round(c.ms)+"ms");

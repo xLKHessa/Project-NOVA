@@ -1,0 +1,58 @@
+{
+    "name":  "nextjs-postgresql-template",
+    "private":  true,
+    "scripts":  {
+                    "dev":  "next dev",
+                    "build":  "next build",
+                    "start":  "next start",
+                    "lint":  "eslint .",
+                    "typecheck":  "tsc --noEmit"
+                },
+    "dependencies":  {
+                         "dotenv":  "17.3.1",
+                         "drizzle-orm":  "0.45.2",
+                         "next":  "16.4.6",
+                         "pg":  "8.20.0",
+                         "react":  "19.2.6",
+                         "react-dom":  "19.2.6"
+                     },
+    "devDependencies":  {
+                            "@tailwindcss/postcss":  "4.1.17",
+                            "@tauri-apps/cli":  "^2.13.1",
+                            "@types/node":  "22.19.15",
+                            "@types/pg":  "8.18.0",
+                            "@types/react":  "19.2.14",
+                            "@types/react-dom":  "19.2.3",
+                            "drizzle-kit":  "^0.31.11",
+                            "electron":  "^45.8.2",
+                            "electron-builder":  "^26.18.0",
+                            "eslint":  "9.39.4",
+                            "eslint-config-next":  "16.4.6",
+                            "postcss":  "8.5.23",
+                            "tailwindcss":  "4.1.17",
+                            "typescript":  "5.9.3"
+                        },
+    "allowScripts":  {
+                         "es5-ext@0.10.64":  true,
+                         "esbuild@0.18.20":  true,
+                         "esbuild@0.25.12":  true,
+                         "esbuild@0.28.2":  true,
+                         "electron-winstaller@5.4.0":  true
+                     },
+    "main":  "main.js",
+    "build":  {
+                  "appId":  "com.projectnova.app",
+                  "productName":  "Project Nova",
+                  "files":  [
+                                "out/**/*",
+                                "main.js"
+                            ],
+                  "win":  {
+                              "target":  "portable",
+                              "icon":  "build/icon.ico"
+                          }
+              },
+    "version":  "0.2.0",
+    "description":  "Project Nova Compression Engine",
+    "author":  "Project Nova"
+}

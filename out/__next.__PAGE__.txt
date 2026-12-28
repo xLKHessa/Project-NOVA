@@ -1,0 +1,33 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/1hev7cm6k8iml.js"
+3:I[84834,["$2"],"default"]
+4:I[39756,["$2"],"default"]
+5:I[37457,["$2"],"default"]
+9:"/_next/static/chunks/1qy75g8fqn7yn.js"
+a:I[22016,["$2","$9"],""]
+13:"ViewportBoundary"
+14:I[97367,["$2"],"$13"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+17:"$Sreact.suspense"
+:HL["/_next/static/chunks/3omkc7zo3tt13.css","style"]
+7:X
+8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","div",null,{"className":"space-y-10","children":[["$","section",null,{"className":"max-w-3xl","children":[["$","p",null,{"className":"font-mono text-xs uppercase tracking-[0.25em] text-cyan-300","children":"Project NOVA · Neural Optimized Variable Architecture"}],["$","h1",null,{"className":"mt-3 text-4xl font-bold tracking-tight text-white sm:text-5xl","children":["Extreme lossless compression, ",["$","span",null,{"className":"bg-gradient-to-r from-cyan-300 to-violet-400 bg-clip-text text-transparent","children":"built from first principles."}]]}],["$","p",null,{"className":"mt-4 text-[15px] leading-relaxed text-slate-400","children":"NOVA predicts every bit of your file with a deterministic, self-training context-mixing model and codes the surprise with its own range coder. It beats gzip -9 and Brotli-11 on the benchmark corpus without using a single line of existing compression code. When data is random or already compressed, NOVA tells you so instead of pretending - no lossless algorithm can shrink those."}],["$","div",null,{"className":"mt-5 flex gap-3 text-sm","children":[["$","$La",null,{"href":"/benchmark","className":"rounded-lg border border-white/15 px-4 py-2 text-slate-200 hover:bg-white/5","children":"See the benchmarks"}],["$","$La",null,{"href":"/research","className":"rounded-lg px-4 py-2 text-slate-400 hover:text-white","children":"Architecture & roadmap →"}]]}]]}],["$","section",null,{"className":"grid gap-3 sm:grid-cols-4","children":[["$","div","75%+",{"className":"rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3","children":[["$","div",null,{"className":"font-mono text-2xl font-bold text-white","children":"75%+"}],["$","div",null,{"className":"text-xs text-slate-500","children":"target reduction on redundant data"}]]}],["$","div","100%",{"className":"rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3","children":["$Lb","$Lc"]}],"$Ld","$Le"]}],"$Lf"]}],["$L10"],"$L11"]}],"p":"$@12","v":null,"s":"$7"}}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3omkc7zo3tt13.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/1hev7cm6k8iml.js","async":true}]],["$","html",null,{"lang":"en","children":["$","body",null,{"className":"min-h-screen bg-[#070b14] text-slate-200 antialiased","children":[["$","div",null,{"className":"pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(34,211,238,0.10),transparent_55%),radial-gradient(ellipse_at_80%_20%,rgba(139,92,246,0.10),transparent_50%)]"}],["$","$L3",null,{}],["$","main",null,{"className":"mx-auto max-w-6xl px-5 pb-24 pt-10","children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}],["$","footer",null,{"className":"border-t border-white/10 py-8 text-center text-xs text-slate-500","children":"NOVA is a research prototype. Lossless only - no byte is ever discarded. Compression is computed in your browser; files are not uploaded."}]]}]}]]}],"p":"$@6","v":null,"s":"$7"},"c":"$Q8"},"h":{"r":["$","$1","h",{"children":[null,["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$17",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"NOVA - Neural Optimized Variable Architecture"}],["$","meta","1",{"name":"description","content":"A from-scratch lossless compression research engine: custom LZ, adaptive context prediction, range coding and a verified archive format. No zlib, no zstd."}]]}]}],null]}],null]}],"p":"$@18","v":null,"s":"$7"}},"a":"$@19","u":"$@1a","b":"LLPeG7LV8L8Ozxi7x0RPf"}
+1b:I[43594,["$2","$9"],"default"]
+1c:I[97367,["$2"],"OutletBoundary"]
+b:["$","div",null,{"className":"font-mono text-2xl font-bold text-white","children":"100%"}]
+c:["$","div",null,{"className":"text-xs text-slate-500","children":"lossless, CRC32-verified"}]
+d:["$","div","0",{"className":"rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3","children":[["$","div",null,{"className":"font-mono text-2xl font-bold text-white","children":"0"}],["$","div",null,{"className":"text-xs text-slate-500","children":"external compression libraries"}]]}]
+e:["$","div","1",{"className":"rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3","children":[["$","div",null,{"className":"font-mono text-2xl font-bold text-white","children":"1"}],["$","div",null,{"className":"text-xs text-slate-500","children":"unified archive format"}]]}]
+f:["$","$L1b",null,{}]
+10:["$","script","script-0",{"src":"/_next/static/chunks/1qy75g8fqn7yn.js","async":true}]
+11:["$","$L1c",null,{"children":["$","$17",null,{"name":"Next.MetadataOutlet","children":"$@1d"}]}]
+7:300
+1d:null
+1a:true
+7:C
+19:0
+6:"$undefined"
+18:"$undefined"
+12:"$undefined"
