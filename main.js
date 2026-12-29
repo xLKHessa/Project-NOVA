@@ -1,50 +1,26 @@
-const { app, BrowserWindow, protocol, net } = require('electron');
-const path = require('path');
-const fs = require('fs');
-const { pathToFileURL } = require('url');
+const { app, BrowserWindow } = require("electron");
+const path = require("path");
+const serveModule = require("electron-serve");
+const serve = serveModule.default || serveModule;
 
-protocol.registerSchemesAsPrivileged([
-  {
-    scheme: 'app',
-    privileges: {
-      standard: true,
-      secure: true,
-      supportFetchAPI: true,
-      corsEnabled: true,
-    },
-  },
-]);
+const loadURL = serve({ directory: "out" });
 
-function createWindow() {
+async function createWindow() {
   const win = new BrowserWindow({
     width: 1200,
     height: 800,
-    autoHideMenuBar: true,
+    icon: path.join(__dirname, "build", "icon.ico"),
+    webPreferences: {
+      nodeIntegration: false,
+      contextIsolation: true,
+    },
   });
 
-  win.loadURL('app://local/');
+  await loadURL(win);
 }
 
-app.whenReady().then(() => {
-  const outDir = path.join(__dirname, 'out');
+app.whenReady().then(createWindow);
 
-  protocol.handle('app', (request) => {
-    const url = new URL(request.url);
-    let pathname = decodeURIComponent(url.pathname);
-    let filePath = path.join(outDir, pathname);
-
-    if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
-      filePath = path.join(filePath, 'index.html');
-    } else if (!fs.existsSync(filePath) && fs.existsSync(filePath + '.html')) {
-      filePath += '.html';
-    }
-
-    return net.fetch(pathToFileURL(filePath).toString());
-  });
-
-  createWindow();
-});
-
-app.on('window-all-closed', () => {
-  if (process.platform !== 'darwin') app.quit();
+app.on("window-all-closed", () => {
+  if (process.platform !== "darwin") app.quit();
 });
