@@ -1,72 +1,52 @@
-# Project NOVA v0.3 - lossless compression research engine
+# NOVA 0.4
 
-From-scratch lossless compression (no zlib / zstd / brotli inside NOVA; Node zlib is used only as a measurement baseline in `scripts/bench.ts`).
+Lossless compression written from scratch, with one format: `.nova`.
 
-## What changed in v0.3
+* one file in -> `name.ext.nova` -> restores as `name.ext`, no folder
+* several files or a folder -> one `.nova` -> restores into a folder
 
-### Errors found in v0.2 and fixed
-| # | Problem | Fix |
-|---|---------|-----|
-| 1 | **Fast / Balanced / Maximum produced identical output** for every file the analyzer called "compressed" (JPEG, PNG, MP3 tag, `RIFF`...). Those files bypassed all real compressors at every level. `RIFF` was also mislabelled: WAV is raw PCM and compresses well. | Media-aware analyzer (`media.ts`), dedicated JPEG engine, raw media models; levels now select different engines (see below). |
-| 2 | WAV / BMP / TGA / PPM / Y4M were treated as opaque bytes (WAV: 0 %, BMP: 10 % at Fast, 41 % at Max). | Geometry detection + pixel / sample neighbourhood contexts (BMP 52 %, WAV 43 %). |
-| 3 | Record stride was stored in **one byte** (max 255), so image rows could not be described. | v2 header stores stride, bytes-per-pixel, data offset and frame size as varints. |
-| 4 | v0.1 LZ wrote raw varint tokens: every literal cost 8 bits. | LZR engine: all decisions are range coded (25-35 % smaller). |
-| 5 | Balanced / Max spent 10-25 s of context mixing on data the LZ stage had already reduced by 99.99 % (e.g. 6 MB of zeros). | Early-out when the cheap engine already leaves < 1 % (< 0.2 % for Max). |
-| 6 | Random / encrypted data: the analyzer's repeat detector used a 24-bit presence table (1.6 % false repeats, threshold 2 %, 16 MB allocated per analysis) and the LZ search ran at full depth - 30 s for 6 MB. | Exact 32-bit hash table, skip-acceleration in the match finder, 64 KB probe: 6 MB random now takes 0.1 s. |
-| 7 | Maximum level ran LZ + record + plain CM + x86 CM trials on the **whole file** (up to 4 full context-mixing passes). | Strategy chosen by trial-encoding a 64 KB sample, then one full pass. |
-| 8 | The "truncated archive is rejected" self-test could never fail (its own `throw` was swallowed by its `catch`). | Test rewritten; 214 strict tests now run (112 before). |
+## Use
+Web app: drop files or a folder to compress; drop a `.nova` to restore. Browsers cannot create folders from a
+normal download, so a multi-file restore downloads a ZIP holding the folder. Chromium browsers also offer
+"Save as folder". The command line always writes real folders:
 
-### New features
-* **Levels that really differ**
-  * `fast`: LZR (shallow match search), MB/s speeds.
-  * `balanced`: deep lazy LZR + light context-mixing model (media-lite for images / audio / video), bounded to 8 MB.
-  * `max`: exhaustive LZR + full context mixing; model (generic / records / x86 / media) picked by sample trials.
-* **Lossless JPEG recompression** (`jpeg.ts`): baseline / extended-sequential Huffman JPEG -> DCT coefficients -> neighbour-context range coding -> bit-exact Huffman rebuild (proved at compression time; otherwise the file is left alone). 15 % smaller on a 1536x1024 photo where v0.2 and gzip/brotli gain 0 %.
-* **Raw image / audio / video models**: BMP, PPM/PGM, TGA, WAV (PCM), Y4M. Contexts: W, N, NW, NE, gradient, inter-channel, previous frame, linear audio predictor.
-* **LZR engine** (`lzr.ts`): LZ77 + four repeat offsets + order-1 / matched-literal coding + range coder.
-* **Batch compression** (`batch.ts`, UI worker pool, `scripts/batch.ts`): many files or folders, exact-duplicate detection, optional solid grouping, parallel workers, one verified `.novb` bundle, partial extraction.
-* **Faster context mixing**: nibble-bucketed hash tables (~25 % faster).
-* **Backward compatible**: v0.1 / v0.2 archives still decode (tested with fixtures).
+    npx tsx scripts/nova.ts c [-l fast|balanced|max] [-o out.nova] PATH...
+    npx tsx scripts/nova.ts x out.nova [-d DIR]
+    npx tsx scripts/nova.ts l out.nova
+    npx tsx scripts/selftest.ts
+    npx tsx scripts/bench.ts FILE...
 
-## Benchmarks (this repo's test files, single thread)
-| file | size | Fast | Balanced | Max | gzip -9 | brotli -11 |
-|------|-----:|-----:|---------:|----:|--------:|-----------:|
-| photo.jpg (JPEG) | 359 467 | 15.3 % | 15.3 % | 15.3 % | 0.0 % | 0.0 % |
-| photo.bmp 512x512 | 786 570 | 33.0 % | 51.0 % | 51.8 % | 21.7 % | 33.9 % |
-| tone.wav stereo 16-bit | 529 244 | 8.4 % | 41.7 % | 42.5 % | 5.1 % | 14.2 % |
-| clip.y4m raw video | 460 962 | 63.1 % | 79.4 % | 79.6 % | 54.7 % | 66.4 % |
-| source text | 84 895 | 68.6 % | 75.3 % | 76.5 % | 69.6 % | 73.7 % |
-| package-lock.json | 398 467 | 78.3 % | 82.2 % | 83.0 % | 78.1 % | 81.3 % |
-| random 6 MB | 6 000 000 | stored in 0.1 s | | | | |
+## Engines added in 0.4
+| Engine | File | Input |
+|---|---|---|
+| NOVA-PIX | `image.ts` | BMP, PPM/PGM, TGA, Y4M, PNG pixels |
+| NOVA-WAVE | `audio.ts` | PCM WAV 8/16/24 bit |
+| NOVA-JPEG | `jpegx.ts` | baseline and progressive JPEG |
+| NOVA-REFLATE | `deflate.ts`, `precomp.ts` | PNG, ZIP/DOCX/APK/JAR, gzip, PDF |
 
-v0.2 on the same files: JPEG 0.0 %, WAV 0.0 %, BMP 10.1 % / 36.1 % / 40.8 % (Fast / Balanced / Max), with all three levels giving identical output on JPEG and WAV.
+## Measured (Max level, one machine, small test set)
+| File | 0.3 | 0.4 | brotli -11 |
+|---|---:|---:|---:|
+| Baseline JPEG | 13.1% | 17.0% | 0.0% |
+| Progressive JPEG | 0.0% | 9.7% | 0.0% |
+| PNG photo | 0.0% | 32.2% | 0.0% |
+| BMP photo | 43.3% | 54.2% | 27% |
+| WAV (synthetic notes) | 47.1% | 60.7% | 27% |
+| Y4M (panned still with noise) | 70.6% | 75.1% | 67% |
+| ZIP containing a PNG | 0.0% | 31.3% | 0.0% |
+| DOCX-style ZIP | 0.0% | 17.3% | 0.0% |
+| PDF | 0.0% | 19.7% | 0.0% |
 
-JPEG uses one lossless model at every level (it is already fast), so Fast / Balanced / Max are equal for JPEG by design.
+The audio and video test files are synthetic; real recordings will differ.
 
-## Layout
-| Path | What |
-|------|------|
-| `src/lib/nova/coder.ts` | shared adaptive bit coder (encoder and decoder run the same model code) |
-| `src/lib/nova/lzr.ts` | **v0.3** LZ + range coding engine |
-| `src/lib/nova/cm.ts` | context-mixing predictor, now with media profiles 4 / 5 |
-| `src/lib/nova/jpeg.ts` | lossless JPEG recompression |
-| `src/lib/nova/media.ts` | raw image / audio / video detection |
-| `src/lib/nova/analyzer.ts` | file analyzer, pattern miner, stride detector |
-| `src/lib/nova/archive.ts` | archive container v2 (reads v1), level planner, compress / decompress |
-| `src/lib/nova/batch.ts` | `.novb` bundles, dedupe, solid groups |
-| `src/lib/nova/worker.ts`, `pool.ts` | Web Worker host and parallel pool |
-| `src/lib/nova/selftest.ts`, `fixtures.ts` | 214 strict round-trip / integrity / compatibility tests |
-| `src/components/Lab.tsx` | drag-and-drop batch UI |
+## Fixed in 0.4
+* Extracting a bundle could overwrite files with the same name, and stored paths were not checked (`../`).
+* A crashed Web Worker stalled the rest of the queue; cancelling left jobs hanging.
 
-## CLI
-```
-npx tsx scripts/selftest.ts                       # 214 strict tests
-npx tsx scripts/bench.ts FILE...                  # all levels vs gzip / brotli
-npx tsx scripts/t.ts FILE fast,balanced,max       # one file, chosen levels
-npx tsx scripts/batch.ts pack out.novb --level max --solid FILE...
-npx tsx scripts/batch.ts unpack out.novb outdir
-npx tsx scripts/fuzz.ts SEED CASES                # randomized round-trip fuzzing
-```
-
-## Honest limits
-No lossless algorithm can shrink every file. Random, encrypted and already-optimised data (PNG, MP4, MP3, ZIP) is stored unchanged for a ~16 byte header. Going further on PNG / H.264 / MP3 needs bit-exact re-encoders (precomp-style); JPEG is the only packed format handled today.
+## Limits
+* MP4, MP3, AAC, WebP, HEIC and encrypted data are normally stored at about their original size. Lossless tools
+  cannot shrink them much without re-implementing each codec, which NOVA does not do.
+* Arithmetic-coded or 12-bit JPEG, interlaced or 16-bit PNG and compressed WAV fall back to general engines.
+* Decompression costs about as much time as compression for the media and container engines.
+* `.nova` files made by 0.4 need 0.4. Older 0.1-0.3 archives and `.novb` bundles still open.
+* The Electron desktop wrapper from the original repository is not part of this web project.
