@@ -1,62 +1,76 @@
 {
+  "name": "nova-compression-engine",
+  "productName": "NOVA Compression Engine",
+  "version": "0.4.0",
+  "description": "Lossless file and folder compression with the .nova format.",
+  "author": "PeakDev",
   "private": true,
-  "main": "main.js",
+  "main": "electron/main.js",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint .",
+    "lint": "eslint . --ignore-pattern electron --ignore-pattern api_backup --ignore-pattern out",
     "typecheck": "tsc --noEmit",
-    "pack": "electron-builder --win portable"
+    "electron:start": "next build --webpack && electron .",
+    "build:exe": "next build --webpack && electron-builder --win"
   },
   "dependencies": {
-    "dotenv": "17.3.1",
-    "drizzle-orm": "0.45.2",
-    "electron-serve": "^3.0.1",
     "next": "16.4.6",
-    "pg": "8.20.0",
     "react": "19.2.6",
-    "react-dom": "19.2.6"
+    "react-dom": "19.2.6",
+    "tsx": "^4.23.18"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.1.17",
     "@types/node": "22.19.15",
-    "@types/pg": "8.18.0",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
-    "drizzle-kit": "^0.31.11",
     "electron": "^45.8.2",
     "electron-builder": "^26.18.0",
     "eslint": "9.39.4",
     "eslint-config-next": "16.4.6",
     "postcss": "8.5.23",
     "tailwindcss": "4.1.17",
-    "tsx": "^4.23.16",
     "typescript": "5.9.3"
-  },
-  "allowScripts": {
-    "es5-ext@0.10.64": true,
-    "esbuild@0.15.18": true,
-    "esbuild@0.28.2": true
   },
   "build": {
     "appId": "com.peakdev.nova",
     "productName": "NOVA Compression Engine",
-    "icon": "build/icon.ico",
+    "copyright": "Copyright © 2026 PeakDev",
+    "directories": {
+      "output": "release"
+    },
     "files": [
+      "electron/**/*",
       "out/**/*",
-      "build/icon.ico",
-      "main.js",
       "package.json"
     ],
     "win": {
-      "target": "portable",
-      "icon": "build/icon.ico"
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "electron/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "NOVA",
+      "uninstallDisplayName": "NOVA"
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-portable.${ext}"
     }
-  },
-  "name": "nova-compression-engine",
-  "version": "0.3.0",
-  "description": "NOVA Lossless Compression Engine",
-  "author": "PeakDev"
-
+  }
 }
